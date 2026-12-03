@@ -19,7 +19,7 @@ def main() -> None:
     parser.add_argument("--demo", action="store_true", help="Answer only private messages starting with #demo")
     parser.add_argument("--pairing-page", type=int, metavar="PORT", help="Also show pairing QR in a local browser")
     parser.add_argument("--session-db", type=Path, default=Path(__file__).with_name("whatsapp.sqlite3"),
-                        help="Use a separate local WhatsApp session for a fresh pairing demonstration")
+                        help="Path to the local WhatsApp session database")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)
