@@ -85,7 +85,7 @@ def reply(phone: str, message: str) -> str:
                     if writes and writes[-1][0] == "checkout_cart":
                         return _receipt(writes[-1][1], arabic)
                     if response.text and (reads or writes):
-                        return response.text
+                        return response.text.replace("**", "*")
                     if response.text and re.fullmatch(r"[\s!.?,،؟]*(hi|hello|thanks|thank you|bye|أهلا|أهلاً|اهلا|مرحبا|مرحباً|شكرا|شكراً|سلام|صباح الخير|مساء الخير)[\s!.?,،؟]*", message, re.I):
                         return response.text
                     if payload == message:

@@ -18,10 +18,12 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--demo", action="store_true", help="Answer only private messages starting with #demo")
     parser.add_argument("--pairing-page", type=int, metavar="PORT", help="Also show pairing QR in a local browser")
+    parser.add_argument("--session-db", type=Path, default=Path(__file__).with_name("whatsapp.sqlite3"),
+                        help="Use a separate local WhatsApp session for a fresh pairing demonstration")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)
-    client = NewClient(str(Path(__file__).with_name("whatsapp.sqlite3")))
+    client = NewClient(str(args.session_db))
     seen = deque(maxlen=2048)
     lock = Lock()
 
@@ -78,7 +80,7 @@ def main() -> None:
                 signup = "" if pairing["connected"] else f"""<section><h3>الربط برقم الهاتف</h3>
                     <p>اكتب رقم حساب التجربة بمفتاح البلد، وبعدها أدخل الكود في واتساب على موبايلك.</p>
                     <form action="/pair" method="post"><input dir=ltr name=phone type=tel required
-                    onfocus="document.querySelector('meta[http-equiv]')?.remove()" placeholder="+20…">
+                    placeholder="+20…">
                     <button>إظهار كود الربط</button></form><p dir=ltr>{escape(pairing['code'])}</p></section>"""
                 qr = pairing["svg"] if time.monotonic() - pairing["updated"] < 60 else b""
                 self.wfile.write(f"""<!doctype html><meta charset=utf-8><title>CodeMZ · WhatsApp</title>

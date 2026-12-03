@@ -95,6 +95,14 @@ Copy-Item .env.example .env
 
 في عارض SQLite استخدم الاستعلامات الآتية. اختر رقم الطلب الذي ظهر في تجربتك:
 
+لو الحساب سبق ربطه وعايز تصوّر خطوة QR من أولها، أوقف نسخة البوت الحالية وشغّل الأمر التالي بجلسة تصوير مستقلة. افتح صفحة الربط على الكمبيوتر ثم أكمل الخطوات من الموبايل. بعد التصوير يمكنك فصل جهاز التجربة من «الأجهزة المرتبطة».
+
+```powershell
+.\.venv\Scripts\python.exe bot.py --demo --pairing-page 18765 --session-db recording-session.sqlite3
+```
+
+لإظهار نتائج الاستعلامات في PowerShell افتح واجهة SQLite على بايثون 3.12 أو أحدث باستخدام `python -m sqlite3 backend/ecommerce.db`، أو افتح الملف في أي عارض SQLite.
+
 ```sql
 SELECT id, name, stock FROM products WHERE id IN (1, 2);
 SELECT id, status, total_price, shipping_address FROM orders ORDER BY id DESC LIMIT 1;
